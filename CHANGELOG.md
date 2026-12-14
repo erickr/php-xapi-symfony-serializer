@@ -1,6 +1,20 @@
 CHANGELOG
 =========
 
+4.0.0
+-----
+
+* added support for Symfony 7
+* implemented `getSupportedTypes()` on all normalizers (fixes the Symfony 6.3+
+  deprecation notices and enables Symfony's normalizer cache)
+* added native parameter and return types to all normalizer methods
+* dropped support for PHP < 8.0
+* normalizers return an empty `\ArrayObject` instead of `\stdClass` for empty
+  JSON objects (`{}`), as required by the Symfony 7 normalizer return type; the
+  JSON output is unchanged
+* added the missing `symfony/property-access` dependency (needed by Symfony's
+  `PropertyNormalizer` to deserialize e.g. scores)
+
 2.2.0
 -----
 

@@ -25,10 +25,10 @@ final class AttachmentNormalizer extends Normalizer
     /**
      * {@inheritdoc}
      */
-    public function normalize($object, $format = null, array $context = array())
+    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         if (!$object instanceof Attachment) {
-            return;
+            return null;
         }
 
         $data = array(
@@ -53,12 +53,12 @@ final class AttachmentNormalizer extends Normalizer
     /**
      * {@inheritdoc}
      */
-    public function supportsNormalization($data, $format = null)
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
         return $data instanceof Attachment;
     }
 
-    public function denormalize($data, $class, $format = null, array $context = array())
+    public function denormalize(mixed $data, string $class, ?string $format = null, array $context = []): mixed
     {
         $display = $this->denormalizeData($data['display'], 'Xabbuh\XApi\Model\LanguageMap', $format, $context);
         $description = null;
@@ -80,8 +80,15 @@ final class AttachmentNormalizer extends Normalizer
         return new Attachment(IRI::fromString($data['usageType']), $data['contentType'], $data['length'], $data['sha2'], $display, $description, $fileUrl, $content);
     }
 
-    public function supportsDenormalization($data, $type, $format = null)
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return 'Xabbuh\XApi\Model\Attachment' === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            \Xabbuh\XApi\Model\Attachment::class => true,
+        ];
     }
 }

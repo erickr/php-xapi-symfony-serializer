@@ -20,10 +20,10 @@ use Xabbuh\XApi\Model\Context;
  */
 final class ContextNormalizer extends Normalizer
 {
-    public function normalize($object, $format = null, array $context = array())
+    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         if (!$object instanceof Context) {
-            return;
+            return null;
         }
 
         $data = array();
@@ -65,18 +65,18 @@ final class ContextNormalizer extends Normalizer
         }
 
         if (empty($data)) {
-            return new \stdClass();
+            return new \ArrayObject();
         }
 
         return $data;
     }
 
-    public function supportsNormalization($data, $format = null)
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
         return $data instanceof Context;
     }
 
-    public function denormalize($data, $class, $format = null, array $context = array())
+    public function denormalize(mixed $data, string $class, ?string $format = null, array $context = []): mixed
     {
         $statementContext = new Context();
 
@@ -119,8 +119,15 @@ final class ContextNormalizer extends Normalizer
         return $statementContext;
     }
 
-    public function supportsDenormalization($data, $type, $format = null)
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return 'Xabbuh\XApi\Model\Context' === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            \Xabbuh\XApi\Model\Context::class => true,
+        ];
     }
 }

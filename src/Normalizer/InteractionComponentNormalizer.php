@@ -25,10 +25,10 @@ final class InteractionComponentNormalizer extends Normalizer implements Denorma
     /**
      * {@inheritdoc}
      */
-    public function normalize($object, $format = null, array $context = array())
+    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         if (!$object instanceof InteractionComponent) {
-            return;
+            return null;
         }
 
         $data = array(
@@ -45,7 +45,7 @@ final class InteractionComponentNormalizer extends Normalizer implements Denorma
     /**
      * {@inheritdoc}
      */
-    public function supportsNormalization($data, $format = null)
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
         return $data instanceof InteractionComponent;
     }
@@ -53,7 +53,7 @@ final class InteractionComponentNormalizer extends Normalizer implements Denorma
     /**
      * {@inheritdoc}
      */
-    public function denormalize($data, $class, $format = null, array $context = array())
+    public function denormalize(mixed $data, string $class, ?string $format = null, array $context = []): mixed
     {
         $description = null;
 
@@ -67,8 +67,15 @@ final class InteractionComponentNormalizer extends Normalizer implements Denorma
     /**
      * {@inheritdoc}
      */
-    public function supportsDenormalization($data, $type, $format = null)
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return 'Xabbuh\XApi\Model\Interaction\InteractionComponent' === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            \Xabbuh\XApi\Model\Interaction\InteractionComponent::class => true,
+        ];
     }
 }

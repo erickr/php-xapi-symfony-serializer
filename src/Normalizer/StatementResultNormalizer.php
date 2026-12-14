@@ -24,7 +24,7 @@ final class StatementResultNormalizer extends Normalizer
     /**
      * {@inheritdoc}
      */
-    public function normalize($object, $format = null, array $context = array())
+    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         if (!$object instanceof StatementResult) {
             return null;
@@ -48,7 +48,7 @@ final class StatementResultNormalizer extends Normalizer
     /**
      * {@inheritdoc}
      */
-    public function supportsNormalization($data, $format = null)
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
         return $data instanceof StatementResult;
     }
@@ -56,7 +56,7 @@ final class StatementResultNormalizer extends Normalizer
     /**
      * {@inheritdoc}
      */
-    public function denormalize($data, $class, $format = null, array $context = array())
+    public function denormalize(mixed $data, string $class, ?string $format = null, array $context = []): mixed
     {
         $statements = $this->denormalizeData($data['statements'], 'Xabbuh\XApi\Model\Statement[]', $format, $context);
         $moreUrlPath = null;
@@ -71,8 +71,15 @@ final class StatementResultNormalizer extends Normalizer
     /**
      * {@inheritdoc}
      */
-    public function supportsDenormalization($data, $type, $format = null)
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return 'Xabbuh\XApi\Model\StatementResult' === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            \Xabbuh\XApi\Model\StatementResult::class => true,
+        ];
     }
 }

@@ -12,17 +12,20 @@
         }
     ],
     "require": {
-        "php": "^7.4 || ^8.0",
+        "php": "^8.0",
         "php-xapi/exception": "^1.0",
         "php-xapi/model": "^4.0",
         "php-xapi/serializer": "^4.0",
-        "symfony/serializer": "^5.3 || ^6.0"
+        "symfony/property-access": "^5.3 || ^6.0 || ^7.0",
+        "symfony/serializer": "^5.3 || ^6.0 || ^7.0"
     },
     "require-dev": {
         "php-xapi/json-test-fixtures": "^3.0",
         "php-xapi/test-fixtures": "^2.0",
-        "phpspec/phpspec": "^7.0",
-        "symfony/phpunit-bridge": "^5.0 || ^6.0"
+        "phpspec/phpspec": "^7.0 || ^8.0",
+        "phpunit/phpunit": "^9.6",
+        "symfony/error-handler": "^5.3 || ^6.0 || ^7.0",
+        "symfony/phpunit-bridge": "^5.0 || ^6.0 || ^7.0"
     },
     "minimum-stability": "dev",
     "provide": {

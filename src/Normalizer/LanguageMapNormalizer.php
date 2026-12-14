@@ -25,10 +25,10 @@ final class LanguageMapNormalizer implements DenormalizerInterface, NormalizerIn
     /**
      * {@inheritdoc}
      */
-    public function normalize($object, $format = null, array $context = array())
+    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         if (!$object instanceof LanguageMap) {
-            return;
+            return null;
         }
 
         $map = array();
@@ -43,7 +43,7 @@ final class LanguageMapNormalizer implements DenormalizerInterface, NormalizerIn
     /**
      * {@inheritdoc}
      */
-    public function supportsNormalization($data, $format = null)
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
         return $data instanceof LanguageMap;
     }
@@ -51,7 +51,7 @@ final class LanguageMapNormalizer implements DenormalizerInterface, NormalizerIn
     /**
      * {@inheritdoc}
      */
-    public function denormalize($data, $class, $format = null, array $context = array())
+    public function denormalize(mixed $data, string $class, ?string $format = null, array $context = []): mixed
     {
         return LanguageMap::create($data);
     }
@@ -59,8 +59,15 @@ final class LanguageMapNormalizer implements DenormalizerInterface, NormalizerIn
     /**
      * {@inheritdoc}
      */
-    public function supportsDenormalization($data, $type, $format = null)
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return 'Xabbuh\XApi\Model\LanguageMap' === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            \Xabbuh\XApi\Model\LanguageMap::class => true,
+        ];
     }
 }

@@ -33,7 +33,7 @@ class FilterNullValueNormalizer implements NormalizerInterface, SerializerAwareI
     /**
      * {@inheritdoc}
      */
-    public function normalize($object, $format = null, array $context = array())
+    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $data = $this->normalizer->normalize($object, $format, $context);
         $filteredData = new \ArrayObject();
@@ -50,7 +50,7 @@ class FilterNullValueNormalizer implements NormalizerInterface, SerializerAwareI
     /**
      * {@inheritdoc}
      */
-    public function supportsNormalization($data, $format = null)
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
         return $this->normalizer->supportsNormalization($data, $format);
     }
@@ -58,8 +58,13 @@ class FilterNullValueNormalizer implements NormalizerInterface, SerializerAwareI
     /**
      * {@inheritdoc}
      */
-    public function setSerializer(SerializerInterface $serializer)
+    public function setSerializer(SerializerInterface $serializer): void
     {
         $this->normalizer->setSerializer($serializer);
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return $this->normalizer->getSupportedTypes($format);
     }
 }

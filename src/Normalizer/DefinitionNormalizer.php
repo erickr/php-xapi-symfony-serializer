@@ -28,10 +28,10 @@ final class DefinitionNormalizer extends Normalizer
     /**
      * {@inheritdoc}
      */
-    public function normalize($object, $format = null, array $context = array())
+    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         if (!$object instanceof Definition) {
-            return;
+            return null;
         }
 
         $data = array();
@@ -120,7 +120,7 @@ final class DefinitionNormalizer extends Normalizer
         }
 
         if (empty($data)) {
-            return new \stdClass();
+            return new \ArrayObject();
         }
 
         return $data;
@@ -129,7 +129,7 @@ final class DefinitionNormalizer extends Normalizer
     /**
      * {@inheritdoc}
      */
-    public function supportsNormalization($data, $format = null)
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
         return $data instanceof Definition;
     }
@@ -137,7 +137,7 @@ final class DefinitionNormalizer extends Normalizer
     /**
      * {@inheritdoc}
      */
-    public function denormalize($data, $class, $format = null, array $context = array())
+    public function denormalize(mixed $data, string $class, ?string $format = null, array $context = []): mixed
     {
         if (isset($data['interactionType'])) {
             switch ($data['interactionType']) {
@@ -235,7 +235,7 @@ final class DefinitionNormalizer extends Normalizer
     /**
      * {@inheritdoc}
      */
-    public function supportsDenormalization($data, $type, $format = null)
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         $supportedDefinitionClasses = array(
             'Xabbuh\XApi\Model\Definition',
@@ -252,5 +252,22 @@ final class DefinitionNormalizer extends Normalizer
         );
 
         return in_array($type, $supportedDefinitionClasses, true);
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            \Xabbuh\XApi\Model\Definition::class => true,
+            \Xabbuh\XApi\Model\Interaction\ChoiceInteractionDefinition::class => true,
+            \Xabbuh\XApi\Model\Interaction\FillInInteractionDefinition::class => true,
+            \Xabbuh\XApi\Model\Interaction\LikertInteractionDefinition::class => true,
+            \Xabbuh\XApi\Model\Interaction\LongFillInInteractionDefinition::class => true,
+            \Xabbuh\XApi\Model\Interaction\MatchingInteractionDefinition::class => true,
+            \Xabbuh\XApi\Model\Interaction\NumericInteractionDefinition::class => true,
+            \Xabbuh\XApi\Model\Interaction\OtherInteractionDefinition::class => true,
+            \Xabbuh\XApi\Model\Interaction\PerformanceInteractionDefinition::class => true,
+            \Xabbuh\XApi\Model\Interaction\SequencingInteractionDefinition::class => true,
+            \Xabbuh\XApi\Model\Interaction\TrueFalseInteractionDefinition::class => true,
+        ];
     }
 }
