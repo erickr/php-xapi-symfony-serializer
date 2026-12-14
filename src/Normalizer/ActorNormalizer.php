@@ -96,7 +96,7 @@ final class ActorNormalizer extends Normalizer
         return 'Xabbuh\XApi\Model\Actor' === $type || 'Xabbuh\XApi\Model\Agent' === $type || 'Xabbuh\XApi\Model\Group' === $type;
     }
 
-    private function normalizeInverseFunctionalIdentifier(InverseFunctionalIdentifier $iri = null, &$data, $format = null, array $context = array())
+    private function normalizeInverseFunctionalIdentifier(?InverseFunctionalIdentifier $iri, &$data, $format = null, array $context = array())
     {
         if (null === $iri) {
             return null;
@@ -147,7 +147,7 @@ final class ActorNormalizer extends Normalizer
         return $this->denormalizeData($data['account'], 'Xabbuh\XApi\Model\Account', $format, $context);
     }
 
-    private function denormalizeGroup(InverseFunctionalIdentifier $iri = null, $name, $data, $format = null, array $context = array())
+    private function denormalizeGroup(?InverseFunctionalIdentifier $iri, $name, $data, $format = null, array $context = array())
     {
         $members = array();
 
