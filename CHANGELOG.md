@@ -5,6 +5,7 @@ CHANGELOG
 -----
 
 * added support for Symfony 7
+* added support for PHP 8.4 and 8.5
 * implemented `getSupportedTypes()` on all normalizers (fixes the Symfony 6.3+
   deprecation notices and enables Symfony's normalizer cache)
 * added native parameter and return types to all normalizer methods

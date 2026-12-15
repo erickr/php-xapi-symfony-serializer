@@ -63,7 +63,7 @@ final class ExtensionsNormalizer implements DenormalizerInterface, NormalizerInt
         $extensions = new \SplObjectStorage();
 
         foreach ($data as $iri => $value) {
-            $extensions->attach(IRI::fromString($iri), $value);
+            $extensions->offsetSet(IRI::fromString($iri), $value);
         }
 
         return new Extensions($extensions);
