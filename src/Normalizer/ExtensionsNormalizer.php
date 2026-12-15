@@ -26,16 +26,16 @@ final class ExtensionsNormalizer implements DenormalizerInterface, NormalizerInt
     /**
      * {@inheritdoc}
      */
-    public function normalize($object, $format = null, array $context = array())
+    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         if (!$object instanceof Extensions) {
-            return;
+            return null;
         }
 
         $extensions = $object->getExtensions();
 
         if (count($extensions) === 0) {
-            return new \stdClass();
+            return new \ArrayObject();
         }
 
         $data = array();
@@ -50,7 +50,7 @@ final class ExtensionsNormalizer implements DenormalizerInterface, NormalizerInt
     /**
      * {@inheritdoc}
      */
-    public function supportsNormalization($data, $format = null)
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
        return $data instanceof Extensions;
     }
@@ -58,12 +58,12 @@ final class ExtensionsNormalizer implements DenormalizerInterface, NormalizerInt
     /**
      * {@inheritdoc}
      */
-    public function denormalize($data, $class, $format = null, array $context = array())
+    public function denormalize(mixed $data, string $class, ?string $format = null, array $context = []): mixed
     {
         $extensions = new \SplObjectStorage();
 
         foreach ($data as $iri => $value) {
-            $extensions->attach(IRI::fromString($iri), $value);
+            $extensions->offsetSet(IRI::fromString($iri), $value);
         }
 
         return new Extensions($extensions);
@@ -72,8 +72,15 @@ final class ExtensionsNormalizer implements DenormalizerInterface, NormalizerInt
     /**
      * {@inheritdoc}
      */
-    public function supportsDenormalization($data, $type, $format = null)
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return 'Xabbuh\XApi\Model\Extensions' === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            \Xabbuh\XApi\Model\Extensions::class => true,
+        ];
     }
 }

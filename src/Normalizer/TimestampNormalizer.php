@@ -25,7 +25,7 @@ final class TimestampNormalizer implements DenormalizerInterface, NormalizerInte
     /**
      * {@inheritdoc}
      */
-    public function denormalize($data, $class, $format = null, array $context = array())
+    public function denormalize(mixed $data, string $class, ?string $format = null, array $context = []): mixed
     {
         return new \DateTime($data);
     }
@@ -33,7 +33,7 @@ final class TimestampNormalizer implements DenormalizerInterface, NormalizerInte
     /**
      * {@inheritdoc}
      */
-    public function supportsDenormalization($data, $type, $format = null)
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return 'DateTime' === $type;
     }
@@ -41,7 +41,7 @@ final class TimestampNormalizer implements DenormalizerInterface, NormalizerInte
     /**
      * {@inheritdoc}
      */
-    public function normalize($object, $format = null, array $context = array())
+    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         if (!($object instanceof \DateTime || $object instanceof \DateTimeInterface)) {
             throw new InvalidArgumentException(sprintf('Expected \DateTime object or object implementing \DateTimeInterface (got "%s").', is_object($object) ? get_class($object) : gettype($object)));
@@ -53,8 +53,16 @@ final class TimestampNormalizer implements DenormalizerInterface, NormalizerInte
     /**
      * {@inheritdoc}
      */
-    public function supportsNormalization($data, $format = null)
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
         return $data instanceof \DateTime || $data instanceof \DateTimeInterface;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            \DateTime::class => true,
+            \DateTimeInterface::class => true,
+        ];
     }
 }

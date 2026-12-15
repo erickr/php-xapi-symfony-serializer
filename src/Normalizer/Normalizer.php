@@ -27,7 +27,7 @@ abstract class Normalizer implements DenormalizerInterface, NormalizerInterface,
     /**
      * {@inheritdoc}
      */
-    public function setSerializer(SerializerInterface $serializer)
+    public function setSerializer(SerializerInterface $serializer): void
     {
         $this->serializer = $serializer;
     }

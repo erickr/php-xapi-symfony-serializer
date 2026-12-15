@@ -23,10 +23,10 @@ final class ContextActivitiesNormalizer extends Normalizer
     /**
      * {@inheritdoc}
      */
-    public function normalize($object, $format = null, array $context = array())
+    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         if (!$object instanceof ContextActivities) {
-            return;
+            return null;
         }
 
         $data = array();
@@ -48,7 +48,7 @@ final class ContextActivitiesNormalizer extends Normalizer
         }
 
         if (empty($data)) {
-            return new \stdClass();
+            return new \ArrayObject();
         }
 
         return $data;
@@ -57,7 +57,7 @@ final class ContextActivitiesNormalizer extends Normalizer
     /**
      * {@inheritdoc}
      */
-    public function supportsNormalization($data, $format = null)
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
         return $data instanceof ContextActivities;
     }
@@ -65,7 +65,7 @@ final class ContextActivitiesNormalizer extends Normalizer
     /**
      * {@inheritdoc}
      */
-    public function denormalize($data, $class, $format = null, array $context = array())
+    public function denormalize(mixed $data, string $class, ?string $format = null, array $context = []): mixed
     {
         $parentActivities = null;
         $groupingActivities = null;
@@ -94,8 +94,15 @@ final class ContextActivitiesNormalizer extends Normalizer
     /**
      * {@inheritdoc}
      */
-    public function supportsDenormalization($data, $type, $format = null)
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return 'Xabbuh\XApi\Model\ContextActivities' === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            \Xabbuh\XApi\Model\ContextActivities::class => true,
+        ];
     }
 }

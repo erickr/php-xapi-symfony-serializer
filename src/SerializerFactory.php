@@ -26,7 +26,7 @@ final class SerializerFactory implements SerializerFactoryInterface
     /**
      * @param SerializerInterface|null $serializer
      */
-    public function __construct(SerializerInterface $serializer = null)
+    public function __construct(?SerializerInterface $serializer = null)
     {
         $this->serializer = $serializer ?: Serializer::createSerializer();
     }

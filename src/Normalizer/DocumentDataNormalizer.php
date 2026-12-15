@@ -25,7 +25,7 @@ final class DocumentDataNormalizer implements DenormalizerInterface, NormalizerI
     /**
      * {@inheritdoc}
      */
-    public function normalize($object, $format = null, array $context = array())
+    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         if (!$object instanceof DocumentData) {
             return null;
@@ -37,7 +37,7 @@ final class DocumentDataNormalizer implements DenormalizerInterface, NormalizerI
     /**
      * {@inheritdoc}
      */
-    public function supportsNormalization($data, $format = null)
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
         return $data instanceof DocumentData;
     }
@@ -45,7 +45,7 @@ final class DocumentDataNormalizer implements DenormalizerInterface, NormalizerI
     /**
      * {@inheritdoc}
      */
-    public function denormalize($data, $class, $format = null, array $context = array())
+    public function denormalize(mixed $data, string $class, ?string $format = null, array $context = []): mixed
     {
         return new DocumentData($data);
     }
@@ -53,8 +53,15 @@ final class DocumentDataNormalizer implements DenormalizerInterface, NormalizerI
     /**
      * {@inheritdoc}
      */
-    public function supportsDenormalization($data, $type, $format = null)
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return 'Xabbuh\XApi\Model\DocumentData' === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            \Xabbuh\XApi\Model\DocumentData::class => true,
+        ];
     }
 }
